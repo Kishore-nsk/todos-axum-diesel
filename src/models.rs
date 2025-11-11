@@ -10,9 +10,14 @@ pub struct Todo {
     pub description: String,
 }
 
-#[derive(Insertable)]
+#[derive(Insertable, Serialize, Deserialize)]
 #[diesel(table_name=crate::schema::todos)]
 pub struct NewTodo {
     pub task: String,
     pub description: String,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct UpdateParams {
+    pub id: i32,
 }
